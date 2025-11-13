@@ -1,0 +1,25 @@
+<p-card [style]="{ overflow: 'hidden', width: '16rem' }">
+  <ng-template #header>
+    <div style="display: flex; width: 100%; justify-content: center; position: relative;">
+      <img style="width: 100%;" alt="Card" class="w-full flex" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9bZBUayaYLYMEYrEBUmdXGmOJOqzrh3n3fg&s" />
+      <p-button class="delete" icon="pi pi-times" [rounded]="true" severity="danger" (click)="onDelete()"/>
+    </div>
+  </ng-template>
+  <ng-template #title> {{drink().getName()}} </ng-template>
+  <ng-template #subtitle> {{ this.getSubTitle() }} </ng-template>
+  <ng-template #footer>
+    <div style="display: flex; align-items: center; flex-direction: column; gap: 8px">
+      <div class="card flex justify-center">
+        <p-inputnumber [showButtons]="true" [min]="0" [ngModel]="drink().getCount()" (ngModelChange)="onChange($event)" buttonLayout="horizontal" spinnerMode="horizontal" inputId="horizontal" [inputStyle]="{ width: '3rem' }">$
+          <ng-template #incrementbuttonicon>
+            <span class="pi pi-plus"></span>
+          </ng-template>
+          <ng-template #decrementbuttonicon>
+            <span class="pi pi-minus"></span>
+          </ng-template>
+        </p-inputnumber>
+      </div>
+    </div>
+
+  </ng-template>
+</p-card>
